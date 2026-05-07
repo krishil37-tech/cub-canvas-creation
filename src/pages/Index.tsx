@@ -55,9 +55,9 @@ const Index = () => {
       {loading && <PageLoader />}
       <WhatsAppButton />
       <ChatbotWidget />
+      <LiquidGlassNav />
       <main>
         <HeroSection />
-        <LiquidGlassNav />
         <StatsBar />
         <WhyChooseUs />
         <SpecialtiesSection />
