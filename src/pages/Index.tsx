@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import LiquidGlassNav from "@/components/LiquidGlassNav";
+import AnnouncementMarquee from "@/components/AnnouncementMarquee";
 import HeroSection from "@/components/HeroSection";
 import StatsBar from "@/components/StatsBar";
 import WhyChooseUs from "@/components/WhyChooseUs";
@@ -56,6 +57,7 @@ const Index = () => {
       <WhatsAppButton />
       <ChatbotWidget />
       <main>
+        <AnnouncementMarquee />
         <HeroSection />
         <LiquidGlassNav />
         <StatsBar />
