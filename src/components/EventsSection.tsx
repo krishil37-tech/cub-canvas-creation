@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CalendarDays } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { Helmet } from "react-helmet-async";
 
 const BUCKET = "site-images";
 const getUrl = (p: string) => supabase.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;

@@ -2,6 +2,7 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 type FaqItem = { id: string; question: string; answer: string };
 
@@ -24,6 +25,19 @@ export default function FAQSection() {
 
   return (
     <section ref={ref} className="py-20 lg:py-28">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          })}
+        </script>
+      </Helmet>
       <div className="max-w-3xl mx-auto section-padding">
         <div className="text-center">
           <span className={`section-label ${isVisible ? "animate-fade-in-up" : ""}`}>FAQ</span>
