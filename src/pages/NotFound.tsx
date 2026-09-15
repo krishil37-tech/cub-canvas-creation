@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 const NotFound = () => {
   const location = useLocation();
@@ -9,6 +10,16 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
+    <>
+    <Helmet>
+      <title>Page Not Found (404) | IIRA International School</title>
+      <meta name="description" content="This page does not exist. Return to the IIRA International School homepage to explore admissions, programmes and campus life." />
+      <meta name="robots" content="noindex, follow" />
+      <link rel="canonical" href={`https://iiracubs.lovable.app${location.pathname}`} />
+      <meta property="og:title" content="Page Not Found (404) | IIRA International School" />
+      <meta property="og:description" content="This page does not exist. Return to the IIRA International School homepage." />
+      <meta property="og:url" content={`https://iiracubs.lovable.app${location.pathname}`} />
+    </Helmet>
     <div className="flex min-h-screen items-center justify-center bg-muted">
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
@@ -18,6 +29,7 @@ const NotFound = () => {
         </a>
       </div>
     </div>
+    </>
   );
 };
 

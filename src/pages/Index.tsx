@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import LiquidGlassNav from "@/components/LiquidGlassNav";
 import AnnouncementMarquee from "@/components/AnnouncementMarquee";
 import HeroSection from "@/components/HeroSection";
@@ -53,6 +54,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <link rel="canonical" href="https://iiracubs.lovable.app/" />
+        <meta property="og:url" content="https://iiracubs.lovable.app/" />
+      </Helmet>
       {loading && <PageLoader />}
       <WhatsAppButton />
       <ChatbotWidget />

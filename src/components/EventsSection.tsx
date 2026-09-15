@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CalendarDays } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { Helmet } from "react-helmet-async";
 
 const BUCKET = "site-images";
 const getUrl = (p: string) => supabase.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;
@@ -25,6 +26,39 @@ export default function EventsSection() {
 
   return (
     <section ref={ref} className="py-20 lg:py-28">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            events.map((ev) => ({
+              "@context": "https://schema.org",
+              "@type": "Event",
+              name: ev.title,
+              startDate: ev.event_date,
+              description: ev.description,
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              eventStatus: "https://schema.org/EventScheduled",
+              image: ev.image_path ? [getUrl(ev.image_path)] : undefined,
+              location: {
+                "@type": "Place",
+                name: "IIRA International School",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "Plot No. 436, Vasna Bhayli Canal Rd, Bhayli",
+                  addressLocality: "Vadodara",
+                  addressRegion: "Gujarat",
+                  postalCode: "391410",
+                  addressCountry: "IN",
+                },
+              },
+              organizer: {
+                "@type": "Organization",
+                name: "IIRA International School",
+                url: "https://iiracubs.lovable.app/",
+              },
+            }))
+          )}
+        </script>
+      </Helmet>
       <div className="max-w-7xl mx-auto section-padding">
         <div className="text-center max-w-2xl mx-auto">
           <span className={`section-label ${isVisible ? "animate-fade-in-up" : ""}`}>

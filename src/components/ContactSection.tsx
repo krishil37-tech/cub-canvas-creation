@@ -11,11 +11,16 @@ export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const { get } = useSiteContent();
 
-  const address = get("contact", "address", "Next to Siddheshwar Krishna, Near Earth Allyssum, Bhaili, Vadodara, Gujarat");
-  const phone = get("contact", "phone", "+91 265-2650XXX");
+  const address = get("contact", "address", "Plot No. 436, Vasna, Vasna Bhayli Canal Rd, Bhayli, Vadodara, Gujarat 391410");
+  const phone = get("contact", "phone", "+91 76003 60036");
   const email = get("contact", "email", "info@iira.co.in");
   const hours = get("contact", "hours", "Mon–Sat: 8:00 AM – 4:00 PM");
-  const mapLink = get("contact", "map_link", "");
+  const mapLink = get(
+    "contact",
+    "map_link",
+    "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("IIRA International School, Plot No. 436, Vasna Bhayli Canal Rd, Bhayli, Vadodara, Gujarat 391410")
+  );
 
   const info = [
     { icon: MapPin, label: "Visit Us", value: address, href: mapLink || undefined },

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,15 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <Helmet>
+        <title>Staff Login | IIRA International School Admin</title>
+        <meta name="description" content="Secure sign-in for IIRA International School staff to manage website content, admissions and enquiries." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://iiracubs.lovable.app/admin/login" />
+        <meta property="og:title" content="Staff Login | IIRA International School Admin" />
+        <meta property="og:description" content="Secure sign-in for IIRA International School staff." />
+        <meta property="og:url" content="https://iiracubs.lovable.app/admin/login" />
+      </Helmet>
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">

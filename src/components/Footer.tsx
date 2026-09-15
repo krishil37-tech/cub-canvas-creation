@@ -24,7 +24,7 @@ export default function Footer() {
   const { get } = useSiteContent();
 
   const address = get("contact", "address", "Next to Siddheshwar Krishna, Near Earth Allyssum, Bhaili, Vadodara, Gujarat");
-  const phone = get("contact", "phone", "+91 265-2650XXX");
+  const phone = get("contact", "phone", "+91 76003 60036");
   const email = get("contact", "email", "info@iira.co.in");
 
   useEffect(() => {
