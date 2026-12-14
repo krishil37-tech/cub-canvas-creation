@@ -18,7 +18,6 @@ import ResourcesSection from "@/components/ResourcesSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import PageLoader from "@/components/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
@@ -59,7 +58,6 @@ const Index = () => {
         <meta property="og:url" content="https://iiracubs.lovable.app/" />
       </Helmet>
       {loading && <PageLoader />}
-      <WhatsAppButton />
       <ChatbotWidget />
       <main>
         <AnnouncementMarquee />
