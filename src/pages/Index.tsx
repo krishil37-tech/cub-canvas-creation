@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import LiquidGlassNav from "@/components/LiquidGlassNav";
+import StudentAchievementsBar, {
+  isStudentAchievementsDismissed,
+} from "@/components/StudentAchievementsBar";
 import AnnouncementMarquee from "@/components/AnnouncementMarquee";
 import HeroSection from "@/components/HeroSection";
 import StatsBar from "@/components/StatsBar";
@@ -24,6 +27,20 @@ import { supabase } from "@/integrations/supabase/client";
 
 const Index = () => {
   const [loading, setLoading] = useState(true);
+  const [studentBarVisible, setStudentBarVisible] = useState(
+    () => !isStudentAchievementsDismissed()
+  );
+  const [studentBarOffset, setStudentBarOffset] = useState(() =>
+    isStudentAchievementsDismissed() ? 0 : 76
+  );
+
+  const handleStudentBarDismiss = useCallback(() => {
+    setStudentBarVisible(false);
+    setStudentBarOffset(0);
+  }, []);
+  const handleStudentBarOffsetChange = useCallback((offset: number) => {
+    setStudentBarOffset(offset);
+  }, []);
 
   useEffect(() => {
     // Hydrate theme from DB AFTER mount (localStorage is already applied
@@ -52,7 +69,11 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" style={{ paddingTop: studentBarVisible ? studentBarOffset : 0 }}>
+      <StudentAchievementsBar
+        onDismiss={handleStudentBarDismiss}
+        onOffsetChange={handleStudentBarOffsetChange}
+      />
       <Helmet>
         <link rel="canonical" href="https://iiracubs.lovable.app/" />
         <meta property="og:url" content="https://iiracubs.lovable.app/" />
