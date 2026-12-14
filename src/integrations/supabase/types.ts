@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           title: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -61,6 +62,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           child_name: string
           created_at?: string
@@ -101,6 +103,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -133,6 +136,7 @@ export type Database = {
           page_path: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type?: string
@@ -160,6 +164,7 @@ export type Database = {
           sort_order: number
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -193,6 +198,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -224,6 +230,7 @@ export type Database = {
           question: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -251,6 +258,7 @@ export type Database = {
           label: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -282,6 +290,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           child_age?: string | null
           child_name?: string | null
@@ -319,6 +328,7 @@ export type Database = {
           role: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -350,6 +360,7 @@ export type Database = {
           sort_order: number
           target: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -378,6 +389,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -406,6 +418,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -431,6 +444,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -459,6 +473,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -491,6 +506,7 @@ export type Database = {
           quote: string
           rating: number | null
         }
+        ComputedFields: never
         Insert: {
           child_info?: string | null
           created_at?: string
@@ -521,6 +537,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
