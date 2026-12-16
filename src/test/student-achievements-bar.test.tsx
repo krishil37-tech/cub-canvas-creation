@@ -7,6 +7,17 @@ describe("StudentAchievementsBar", () => {
     window.sessionStorage.clear();
   });
 
+  it("shows the user-confirmed student names", () => {
+    render(<StudentAchievementsBar />);
+
+    const announcement = screen.getByRole("region", { name: "Student achievements" });
+    expect(announcement).toHaveTextContent("Krishil Raval");
+    expect(announcement).toHaveTextContent("Nehansh Joshi");
+    expect(announcement).toHaveTextContent("Sanvi Lakhe");
+    expect(announcement).toHaveTextContent("Dheer Joshi");
+    expect(announcement).toHaveTextContent("🎉 Made by our students:");
+  });
+
   it("keeps a dismissed announcement hidden for the rest of the session", () => {
     const onDismiss = vi.fn();
     const firstRender = render(<StudentAchievementsBar onDismiss={onDismiss} />);

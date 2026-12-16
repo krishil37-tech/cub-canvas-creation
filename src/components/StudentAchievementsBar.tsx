@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
 // Add only user-confirmed student names here before publishing the announcement.
-const STUDENT_NAMES: readonly string[] = [];
+const STUDENT_NAMES: readonly string[] = [
+  "Krishil Raval",
+  "Nehansh Joshi",
+  "Sanvi Lakhe",
+  "Dheer Joshi",
+];
 const DISMISS_KEY = "iira-student-achievements-dismissed";
 const GENERIC_ACHIEVEMENT_COPY = "Celebrating student success";
-const ANNOUNCEMENT_LABEL = "🎉 Congratulations to our achievers:";
+const ANNOUNCEMENT_LABEL = "🎉 Made by our students:";
 
 const DISPLAY_ITEMS = STUDENT_NAMES.length > 0
   ? STUDENT_NAMES
